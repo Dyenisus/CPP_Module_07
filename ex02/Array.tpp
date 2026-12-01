@@ -31,8 +31,18 @@ Array<T>::Array(Array const &other) : _data(NULL), _size(other._size)
 	if (_size > 0)
 	{
 		_data = new T[_size];
-		for (unsigned int i = 0; i < _size; i++)
-			_data[i] = other._data[i];
+		try
+		{
+			for (unsigned int i = 0; i < _size; i++)
+				_data[i] = other._data[i];
+		}
+		catch (...)
+		{
+			delete[] _data;
+			_data = NULL;
+			_size = 0;
+			throw;
+		}
 	}
 }
 
@@ -46,8 +56,16 @@ Array<T>	&Array<T>::operator=(Array const &other)
 		if (other._size > 0)
 		{
 			newData = new T[other._size];
-			for (unsigned int i = 0; i < other._size; i++)
-				newData[i] = other._data[i];
+			try
+			{
+				for (unsigned int i = 0; i < other._size; i++)
+					newData[i] = other._data[i];
+			}
+			catch (...)
+			{
+				delete[] newData;
+				throw;
+			}
 		}
 		delete[] _data;
 		_data = newData;
