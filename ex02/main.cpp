@@ -50,7 +50,8 @@ int	main(void)
 	assigned[1] = -1;
 	printArray("zeros", zeros);
 	printArray("assigned", assigned);
-	assigned = assigned;
+	Array<int>	&self = assigned;
+	assigned = self;
 	printArray("self-assigned", assigned);
 
 	std::cout << "--- std::string ---" << std::endl;
